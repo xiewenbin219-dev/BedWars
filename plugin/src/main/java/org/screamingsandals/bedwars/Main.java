@@ -56,6 +56,8 @@ import org.screamingsandals.bedwars.inventories.ShopInventory;
 import org.screamingsandals.bedwars.lib.nms.utils.TagApplier;
 import org.screamingsandals.bedwars.lib.nms.utils.Version;
 import org.screamingsandals.bedwars.listener.*;
+import org.screamingsandals.bedwars.game.exp.ExpBedWarsSetup;
+import org.screamingsandals.bedwars.game.exp.ExpLobbyListener;
 import org.screamingsandals.bedwars.placeholderapi.BedwarsExpansion;
 import org.screamingsandals.bedwars.special.SpecialRegister;
 import org.screamingsandals.bedwars.statistics.PlayerStatisticManager;
@@ -487,6 +489,10 @@ public class Main extends JavaPlugin implements BedwarsAPI {
         }
         getServer().getPluginManager().registerEvents(new LobbyInvisibleListener(), this);
         getServer().getPluginManager().registerEvents(new XpCurrencyListener(), this);
+        if (getConfig().getBoolean("exp-bedwars.auto-setup", true)) {
+            ExpBedWarsSetup.setup(this);
+            getServer().getPluginManager().registerEvents(new ExpLobbyListener(this), this);
+        }
 
         InventoryListener.init(this);
 

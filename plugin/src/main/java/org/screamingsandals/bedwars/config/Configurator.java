@@ -236,6 +236,8 @@ public class Configurator {
                         : "WHITE_WOOL");
 
         checkOrSetConfig(modify, "vault.enable", true);
+        /* Experience BedWars：首次启动自动生成 Hypixel 风格 4 队地图、主厅与竞技场配置 */
+        checkOrSetConfig(modify, "exp-bedwars.auto-setup", true);
         checkOrSetConfig(modify, "vault.reward.kill", 5);
         checkOrSetConfig(modify, "vault.reward.win", 20);
         checkOrSetConfig(modify, "vault.reward.final-kill", config.getInt("vault.reward.kill", 5));
@@ -243,16 +245,62 @@ public class Configurator {
 
         checkOrSetConfig(modify, "resources", new HashMap<String, Object>() {
             {
-                /* Experience BedWars：唯一资源 = 经验 (XP levels)。
-                 * 生成器掉落的瓶子被拾取后直接转成等级，商店用等级支付。 */
+                /* Experience BedWars：资源物品在「吸取」时被换算成经验等级，
+                 * 商店用经验等级支付（price: N of xp）。
+                 * "xp" 是虚拟价格标签，不会在地图上生成。 */
                 put("xp", new HashMap<String, Object>() {
                     {
                         put("material", Main.isLegacy() ? "EXP_BOTTLE" : "EXPERIENCE_BOTTLE");
-                        put("interval", 3);
+                        put("interval", 1);
                         put("name", "&bExperience");
                         put("color", "AQUA");
                         put("spread", 1.0);
                         put("xp-currency", true);
+                        put("virtual", true);
+                    }
+                });
+                put("iron", new HashMap<String, Object>() {
+                    {
+                        put("material", "IRON_INGOT");
+                        put("interval", 10);
+                        put("name", "&fIron");
+                        put("color", "GRAY");
+                        put("spread", 1.0);
+                        put("xp-currency", true);
+                        put("xp-value", 1);
+                    }
+                });
+                put("gold", new HashMap<String, Object>() {
+                    {
+                        put("material", "GOLD_INGOT");
+                        put("interval", 20);
+                        put("name", "&6Gold");
+                        put("color", "GOLD");
+                        put("spread", 1.0);
+                        put("xp-currency", true);
+                        put("xp-value", 2);
+                    }
+                });
+                put("diamond", new HashMap<String, Object>() {
+                    {
+                        put("material", "DIAMOND");
+                        put("interval", 30);
+                        put("name", "&bDiamond");
+                        put("color", "AQUA");
+                        put("spread", 1.0);
+                        put("xp-currency", true);
+                        put("xp-value", 5);
+                    }
+                });
+                put("emerald", new HashMap<String, Object>() {
+                    {
+                        put("material", "EMERALD");
+                        put("interval", 45);
+                        put("name", "&aEmerald");
+                        put("color", "GREEN");
+                        put("spread", 1.0);
+                        put("xp-currency", true);
+                        put("xp-value", 10);
                     }
                 });
             }
