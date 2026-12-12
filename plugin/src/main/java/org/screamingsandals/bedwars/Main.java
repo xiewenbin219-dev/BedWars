@@ -486,6 +486,7 @@ public class Main extends JavaPlugin implements BedwarsAPI {
             getServer().getPluginManager().registerEvents(new BungeeMotdListener(), this);
         }
         getServer().getPluginManager().registerEvents(new LobbyInvisibleListener(), this);
+        getServer().getPluginManager().registerEvents(new XpCurrencyListener(), this);
 
         InventoryListener.init(this);
 
@@ -515,8 +516,9 @@ public class Main extends JavaPlugin implements BedwarsAPI {
             }
 
             ChatColor color = ChatColor.valueOf(colorName);
+            boolean xpCurrency = Main.getConfigurator().config.getBoolean("resources." + spawnerN + ".xp-currency", false);
             spawnerTypes.put(spawnerN.toLowerCase(), new ItemSpawnerType(spawnerN.toLowerCase(), name, translate,
-                    spread, result.getMaterial(), color, interval, result.getDamage()));
+                    spread, result.getMaterial(), color, interval, result.getDamage(), xpCurrency));
         }
 
         menu = new ShopInventory();

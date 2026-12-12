@@ -87,4 +87,14 @@ public interface ItemSpawnerType {
      * @return
      */
     ItemStack getStack(int amount);
+
+    /**
+     * Experience BedWars: 该资源是否为「经验等级」货币。
+     * 为 true 时商店用玩家 XP 等级支付，生成器掉落物品被拾取后转为等级。
+     *
+     * @return true 表示这是经验货币
+     */
+    default boolean isXpCurrency() {
+        return false;
+    }
 }

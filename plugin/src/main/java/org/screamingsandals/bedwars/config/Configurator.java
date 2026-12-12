@@ -243,37 +243,16 @@ public class Configurator {
 
         checkOrSetConfig(modify, "resources", new HashMap<String, Object>() {
             {
-                put("bronze", new HashMap<String, Object>() {
+                /* Experience BedWars：唯一资源 = 经验 (XP levels)。
+                 * 生成器掉落的瓶子被拾取后直接转成等级，商店用等级支付。 */
+                put("xp", new HashMap<String, Object>() {
                     {
-                        put("material", Main.isLegacy() ? "CLAY_BRICK" : "BRICK");
-                        /* Config migration 1 -> 2: if spawners.bronze exists, get this value */
-                        put("interval", config.getInt("spawners.bronze", 1));
-                        put("name", "Bronze");
-                        put("translate", "resource_bronze");
-                        put("color", "DARK_RED");
+                        put("material", Main.isLegacy() ? "EXP_BOTTLE" : "EXPERIENCE_BOTTLE");
+                        put("interval", 3);
+                        put("name", "&bExperience");
+                        put("color", "AQUA");
                         put("spread", 1.0);
-                    }
-                });
-                put("iron", new HashMap<String, Object>() {
-                    {
-                        put("material", "IRON_INGOT");
-                        /* Config migration 1 -> 2: if spawners.iron exists, get this value */
-                        put("interval", config.getInt("spawners.iron", 10));
-                        put("name", "Iron");
-                        put("translate", "resource_iron");
-                        put("color", "GRAY");
-                        put("spread", 1.0);
-                    }
-                });
-                put("gold", new HashMap<String, Object>() {
-                    {
-                        put("material", "GOLD_INGOT");
-                        /* Config migration 1 -> 2: if spawners.gold exists, get this value */
-                        put("interval", config.getInt("spawners.gold", 20));
-                        put("name", "Gold");
-                        put("translate", "resource_gold");
-                        put("color", "GOLD");
-                        put("spread", 1.0);
+                        put("xp-currency", true);
                     }
                 });
             }

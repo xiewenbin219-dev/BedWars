@@ -408,6 +408,12 @@ public class ShopInventory implements Listener {
             return;
         }
 
+        /* Experience BedWars: 经验等级货币 —— 直接用 XP 等级支付，不消耗背包物品 */
+        if (type.isXpCurrency()) {
+            handleXpBuy(event, player, game, type, newItem, price, amount);
+            return;
+        }
+
         final BedwarsItemBoughtEvent itemBoughtEvent = new BedwarsItemBoughtEvent(game, player, newItem, price);
         Bukkit.getPluginManager().callEvent(itemBoughtEvent);
         if (itemBoughtEvent.isCancelled()) {
@@ -527,8 +533,9 @@ public class ShopInventory implements Listener {
         double maxLevel = 0.0;
         double newLevel = 0.0;
         ItemStack materialItem = itemSpawnerType.getStack(price);
+        boolean xpCurrency = itemSpawnerType.isXpCurrency();
 
-        if (event.hasPlayerInInventory(materialItem)) {
+        if (xpCurrency ? player.getLevel() >= price : event.hasPlayerInInventory(materialItem)) {
             for (MapReader mapEntity : entities) {
                 String configuredType = mapEntity.getString("type");
                 if (configuredType == null) {
@@ -587,7 +594,11 @@ public class ShopInventory implements Listener {
                             }
                         }
 
-                        event.sellStack(materialItem);
+                        if (xpCurrency) {
+                            player.setLevel(Math.max(0, player.getLevel() - price));
+                        } else {
+                            event.sellStack(materialItem);
+                        }
                         BedwarsUpgradeBoughtEvent bedwarsUpgradeBoughtEvent = new BedwarsUpgradeBoughtEvent(game,
                                 upgradeStorage, upgrades, player, addLevels);
                         Bukkit.getPluginManager().callEvent(bedwarsUpgradeBoughtEvent);
@@ -639,5 +650,59 @@ public class ShopInventory implements Listener {
                         price + " " + itemSpawnerType.getItemName()));
             }
         }
+    }
+
+    /**
+     * Experience BedWars：用玩家 XP 等级支付（不消耗背包物品）。
+     * 等级不足时给出与普通购买一致的失败消息；购买成功后直接 setLevel 扣减。
+     */
+    private void handleXpBuy(ShopTransactionEvent event, Player player, Game game, ItemSpawnerType type,
+                             ItemStack newItem, int price, int amount) {
+        final BedwarsItemBoughtEvent itemBoughtEvent = new BedwarsItemBoughtEvent(game, player, newItem, price);
+        Bukkit.getPluginManager().callEvent(itemBoughtEvent);
+        if (itemBoughtEvent.isCancelled()) {
+            return;
+        }
+
+        if (player.getLevel() < price) {
+            if (!Main.getConfigurator().config.getBoolean("removePurchaseFailedMessages", false)) {
+                player.sendMessage(i18nc("buy_failed", game.getCustomPrefix())
+                        .replace("%item%", amount + "x " + getNameOrCustomNameOfItem(newItem))
+                        .replace("%material%", price + " " + type.getItemName()));
+            }
+            return;
+        }
+
+        if (event.hasProperties()) {
+            for (ItemProperty property : event.getProperties()) {
+                if (property.hasName()) {
+                    BedwarsApplyPropertyToBoughtItem applyEvent = new BedwarsApplyPropertyToBoughtItem(game, player,
+                            newItem, property.getReader(player).convertToMap());
+                    Main.getInstance().getServer().getPluginManager().callEvent(applyEvent);
+                    newItem = applyEvent.getStack();
+                }
+            }
+        }
+
+        player.setLevel(Math.max(0, player.getLevel() - price));
+
+        if (event.isHasExecutions()) {
+            event.setRunExecutions(true);
+        } else {
+            Map<Integer, ItemStack> notFit = event.buyStack(newItem);
+            if (!notFit.isEmpty()) {
+                notFit.forEach((i, stack) -> player.getLocation().getWorld().dropItem(player.getLocation(), stack));
+            }
+        }
+
+        if (!Main.getConfigurator().config.getBoolean("removePurchaseMessages", false)) {
+            player.sendMessage(i18nc("buy_succes", game.getCustomPrefix())
+                    .replace("%item%", amount + "x " + getNameOrCustomNameOfItem(newItem))
+                    .replace("%material%", price + " " + type.getItemName()));
+        }
+        Sounds.playSound(player, player.getLocation(),
+                Main.getConfigurator().config.getString("sounds.item_buy.sound"), Sounds.ENTITY_ITEM_PICKUP,
+                (float) Main.getConfigurator().config.getDouble("sounds.item_buy.volume"),
+                (float) Main.getConfigurator().config.getDouble("sounds.item_buy.pitch"));
     }
 }

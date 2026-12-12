@@ -1,355 +1,1262 @@
 #
-# Copyright (C) 2023 ScreamingSandals
+# Experience BedWars — 商店（所有物品均用 XP 等级购买）
+# 由 tools/gen_shop.py 生成，勿手改后忘记重新生成。
 #
-# This file is part of Screaming BedWars.
-#
-# Screaming BedWars is free software: you can redistribute it and/or modify it
-# under the terms of the GNU Lesser General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# Screaming BedWars is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-# GNU Lesser General Public License for more details.
-#
-# You should have received a copy of the GNU Lesser General Public License
-# along with Screaming BedWars. If not, see <https://www.gnu.org/licenses/>.
+# 价格格式: "N of xp"  -> 扣除 N 个经验等级
 #
 
 data:
-#-   stack:
-#      type: golden_apple
-#      amount: 1
-#      display-name: "Example category"
-#      lore:
-#      - "This is my category!"
-#      - "Please buy things inside!"
-#    items:
-#    - price: 50
-#      price-type: "bronze"
-#      stack:
-#        type: diamond_sword
-#        amount: 1
-#        enchants:
-#          sharpness: 2
-#        repair-cost: 1
-#        damage: 99
-# Value 'applycolorbyteam' is used for automatic-coloring-in-shop.
-# See WarpPowder for more info.
 
-- stack: "diamond_chestplate;1;Armor;Protect yourself with armor! Click here."
+- stack: "diamond_chestplate;1;&b护甲;&7用经验升级你的护甲"
   items:
-   - price: 1 of bronze
+   - price: 1 of xp
      properties: "applycolorbyteam"
      stack:
       type: leather_helmet
       enchants:
         protection: 1
-   - price: 1 of bronze
+   - price: 1 of xp
+     properties: "applycolorbyteam"
+     stack:
+      type: leather_chestplate
+      enchants:
+        protection: 1
+   - price: 1 of xp
      properties: "applycolorbyteam"
      stack:
       type: leather_leggings
       enchants:
         protection: 1
-   - price: 1 of bronze
+   - price: 1 of xp
      properties: "applycolorbyteam"
      stack:
       type: leather_boots
       enchants:
         protection: 1
-   - price: 1 of iron
+   - price: 2 of xp
      stack:
       type: chainmail_chestplate
       enchants:
         protection: 1
-   - price: 3 of iron
+   - price: 3 of xp
      stack:
       type: chainmail_chestplate
       enchants:
         protection: 2
-   - price: 7 of iron
+   - price: 4 of xp
      stack:
-      type: chainmail_chestplate
+      type: iron_chestplate
       enchants:
-        protection: 3
-   - price: 10 of gold
+        protection: 1
+   - price: 4 of xp
      stack:
       type: iron_helmet
-      display-name: Helm
+      enchants:
+        protection: 1
+   - price: 5 of xp
+     stack:
+      type: iron_leggings
+      enchants:
+        protection: 1
+   - price: 5 of xp
+     stack:
+      type: iron_boots
+      enchants:
+        protection: 1
+   - price: 8 of xp
+     stack:
+      type: diamond_chestplate
       enchants:
         protection: 2
-       
-- stack: "diamond_sword;1;Swords;Click here to get sword for attacking your enemies"
-  column: center
+   - price: 8 of xp
+     stack:
+      type: diamond_helmet
+      enchants:
+        protection: 2
+   - price: 8 of xp
+     stack:
+      type: diamond_leggings
+      enchants:
+        protection: 2
+   - price: 7 of xp
+     stack:
+      type: diamond_boots
+      enchants:
+        protection: 2
+- stack: "iron_sword;1;&e剑与弓;&7近战 / 远程"
   items:
-   - price: 8 of bronze
+   - price: 1 of xp
+     stack:
+      type: wood_sword
+   - price: 2 of xp
+     stack:
+      type: stone_sword
+   - price: 4 of xp
+     stack:
+      type: iron_sword
+   - price: 8 of xp
+     stack:
+      type: diamond_sword
+      enchants:
+        sharpness: 1
+   - price: 3 of xp
      stack:
       type: stick
       enchants:
         knockback: 1
-   - price: 1 of iron
+   - price: 4 of xp
      stack:
-      type: golden_sword
-      enchants:
-        sharpness: 1
-   - price: 3 of iron
-     stack:
-      type: golden_sword
-      enchants:
-        sharpness: 2
-   - price: 7 of iron
-     stack:
-      type: golden_sword
-      enchants:
-        sharpness: 3
-   - price: 3 of gold
-     stack:
-      type: golden_sword
-      enchants:
-        sharpness: 2
-        knockback: 1
-   - price: 15 of gold
-     stack:
-      type: golden_axe
-      display-name: "Axe of Infinity"
-      enchants:
-        sharpness: 1
-        unbreaking: 1
-        knockback: 1
-       
-- stack: "bow;1;Bows;Prove yourself as a marksman with these wonderful bows"
-  column: right
-  items:
-   - price: 3 of gold
+      type: bow
+   - price: 8 of xp
      stack:
       type: bow
       enchants:
-        infinity: 1
-   - price: 7 of gold
-     stack:
-      type: bow
-      enchants:
-        infinity: 1
         power: 1
-   - price: 13 of gold
+   - price: 1 of xp
      stack:
-      type: bow
-      enchants:
-        infinity: 1
-        power: 2
-   - price: 14 of gold
+      type: arrow
+      amount: 8
+- stack: "diamond_pickaxe;1;&6工具;&7拆床、搭桥必备"
+  items:
+   - price: 1 of xp
      stack:
-      type: bow
-      enchants:
-        infinity: 1
-        flame: 1
-   - price: 15 of gold
+      type: wood_pickaxe
+   - price: 2 of xp
      stack:
-      type: bow
+      type: stone_pickaxe
+   - price: 3 of xp
+     stack:
+      type: iron_pickaxe
       enchants:
-        infinity: 1
-        flame: 1
-        punch: 1
-   - arrow for 1 of gold
-
-- stack: "cooked_porkchop;1;Eat;Are you hungry? Get something to eat."
-  row: 3
-  column: 2
+        efficiency: 1
+   - price: 6 of xp
+     stack:
+      type: diamond_pickaxe
+      enchants:
+        efficiency: 2
+   - price: 6 of xp
+     stack:
+      type: diamond_axe
+   - price: 2 of xp
+     stack:
+      type: shears
+   - price: 2 of xp
+     stack:
+      type: flint_and_steel
+   - price: 2 of xp
+     stack:
+      type: fishing_rod
+- stack: "sandstone;1;&a方块;&7桥、护床、推进"
   items:
-   - cooked_porkchop;2 for 4 of bronze
-   - golden_apple for 2 of iron
-   - bread;10 for 5 of gold
-
-- stack:
-    type: potion
-    display-name: "Drinks"
-    lore:
-      - "Not enough? Use these potions and you'll feel better!"
-    potion-type: strength
-  row: 3
-  column: 6
-  items:
-    - stack:
-        type: potion
-        potion-type: healing
-      price: 3 of iron
-    - stack:
-        type: potion
-        potion-type: strong_healing
-      price: 5 of iron
-    - stack:
-        type: potion
-        potion-type: swiftness
-      price: 7 of iron
-    - stack:
-        type: potion
-        potion-type: strength
-      price: 1 of gold
-    - stack:
-        type: potion
-        potion-type: regeneration
-      price: 3 of gold
-
-- stack: "sandstone;1;Blocks;Get to the others! Possible with blocks."
-  linebreak: before
-  items:
-   - cut_sandstone;2 for 1 of bronze
-   - end_stone;3 for 7 of bronze
-   - iron_block for 3 of iron
-   - glowstone;4 for 15 of bronze
-   - price: 4 of bronze
+   - price: 1 of xp
      properties: "applycolorbyteam"
-     stack: glass
-
-- stack: "tnt;1;Useful Stuff;Looking for useful stuff? Here are some!"
-  column: center
-  items:
-   - chest for 1 of iron
-   - ender_chest for 1 of gold
-   - price: 3 of iron
-     stack: "tnt;1;Autoigniteable TNT"
-     properties:
-      - name: "AutoIgniteableTnt"
-        explosion-time: 5
-        damage-placer: false
-   - price: 7 of iron
-     properties:
-      - name: "WarpPowder"
-        delay: 6
      stack:
-      type: gunpowder
-      display-name: "Warp Powder"
-      lore:
-       - "When using this powder you'll get"
-       - "teleported to you spawn point within 6 seconds"
-       - "Warning: Any movement will stop the process"
-   - price: 3 of iron
-     properties:
-      - name: "Trap"
-        data:
-         - sound: ENTITY_SHEEP_AMBIENT
-         - effect:
-            effect: blindness
-            amplifier: 2
-            duration: 100
-            ambient: true
-            particles: true
-            icon: true
-         - effect:
-            effect: weakness
-            amplifier: 2
-            duration: 100
-            ambient: true
-            particles: true
-            icon: true
-         - effect:
-            effect: slowness
-            amplifier: 2
-            duration: 100
-            ambient: true
-            particles: true
-            icon: true
+      type: wool
+      amount: 4
+   - price: 2 of xp
+     stack:
+      type: wood
+      amount: 16
+   - price: 2 of xp
+     stack:
+      type: end_stone
+      amount: 12
+   - price: 1 of xp
+     stack:
+      type: glass
+      amount: 8
+   - price: 2 of xp
+     stack:
+      type: ladder
+      amount: 8
+   - price: 4 of xp
+     stack:
+      type: obsidian
+      amount: 4
+   - price: 1 of xp
+     stack:
+      type: chest
+   - price: 2 of xp
+     stack:
+      type: web
+      amount: 2
+- stack: "cooked_beef;1;&6食物;&7战斗中回血"
+  items:
+   - price: 1 of xp
+     stack:
+      type: apple
+      amount: 2
+   - price: 1 of xp
+     stack:
+      type: bread
+      amount: 2
+   - price: 2 of xp
+     stack:
+      type: cooked_beef
+      amount: 2
+   - price: 3 of xp
+     stack:
+      type: golden_apple
+   - price: 2 of xp
+     stack:
+      type: golden_carrot
+      amount: 2
+- stack: "ender_pearl;1;&5特殊;&7战术道具"
+  items:
+   - price: 6 of xp
+     stack:
+      type: ender_pearl
+   - price: 3 of xp
+     stack:
+      type: tnt
+   - price: 1 of xp
+     stack:
+      type: snowball
+      amount: 4
+   - price: 2 of xp
+     stack:
+      type: exp_bottle
+      amount: 3
+   - price: 3 of xp
+     stack:
+      type: slime_ball
+- stack: "chest;1;&d全部物品;&7可以购买任意物品"
+  items:
+   - price: 1 of xp
+     stack:
+      type: stone
+   - price: 2 of xp
+     stack:
+      type: grass
+   - price: 3 of xp
+     stack:
+      type: dirt
+   - price: 4 of xp
+     stack:
+      type: cobblestone
+   - price: 5 of xp
+     stack:
+      type: wood
+   - price: 6 of xp
+     stack:
+      type: sapling
+   - price: 7 of xp
+     stack:
+      type: bedrock
+   - price: 1 of xp
+     stack:
+      type: sand
+   - price: 2 of xp
+     stack:
+      type: gravel
+   - price: 3 of xp
+     stack:
+      type: gold_ore
+   - price: 4 of xp
+     stack:
+      type: iron_ore
+   - price: 5 of xp
+     stack:
+      type: coal_ore
+   - price: 6 of xp
+     stack:
+      type: log
+   - price: 7 of xp
+     stack:
+      type: leaves
+   - price: 1 of xp
+     stack:
+      type: sponge
+   - price: 2 of xp
+     stack:
+      type: glass
+   - price: 3 of xp
+     stack:
+      type: lapis_ore
+   - price: 4 of xp
+     stack:
+      type: lapis_block
+   - price: 5 of xp
+     stack:
+      type: dispenser
+   - price: 6 of xp
+     stack:
+      type: sandstone
+   - price: 7 of xp
+     stack:
+      type: note_block
+   - price: 1 of xp
+     stack:
+      type: powered_rail
+   - price: 2 of xp
+     stack:
+      type: detector_rail
+   - price: 3 of xp
+     stack:
+      type: web
+   - price: 4 of xp
+     stack:
+      type: long_grass
+   - price: 5 of xp
+     stack:
+      type: dead_bush
+   - price: 6 of xp
+     stack:
+      type: wool
+   - price: 7 of xp
+     stack:
+      type: yellow_flower
+   - price: 1 of xp
+     stack:
+      type: red_rose
+   - price: 2 of xp
+     stack:
+      type: brown_mushroom
+   - price: 3 of xp
+     stack:
+      type: red_mushroom
+   - price: 4 of xp
+     stack:
+      type: gold_block
+   - price: 5 of xp
+     stack:
+      type: iron_block
+   - price: 6 of xp
+     stack:
+      type: step
+   - price: 7 of xp
+     stack:
+      type: brick
+   - price: 1 of xp
+     stack:
+      type: tnt
+   - price: 2 of xp
+     stack:
+      type: bookshelf
+   - price: 3 of xp
+     stack:
+      type: mossy_cobblestone
+   - price: 4 of xp
+     stack:
+      type: obsidian
+   - price: 5 of xp
+     stack:
+      type: torch
+   - price: 6 of xp
+     stack:
+      type: mob_spawner
+   - price: 7 of xp
+     stack:
+      type: wood_stairs
+   - price: 1 of xp
+     stack:
+      type: chest
+   - price: 2 of xp
+     stack:
+      type: redstone_wire
+   - price: 3 of xp
+     stack:
+      type: diamond_ore
+   - price: 4 of xp
+     stack:
+      type: diamond_block
+   - price: 5 of xp
+     stack:
+      type: workbench
+   - price: 6 of xp
+     stack:
+      type: crops
+   - price: 7 of xp
+     stack:
+      type: soil
+   - price: 1 of xp
+     stack:
+      type: furnace
+   - price: 2 of xp
+     stack:
+      type: ladder
+   - price: 3 of xp
+     stack:
+      type: rails
+   - price: 4 of xp
+     stack:
+      type: cobblestone_stairs
+   - price: 5 of xp
+     stack:
+      type: lever
+   - price: 6 of xp
+     stack:
+      type: stone_plate
+   - price: 7 of xp
+     stack:
+      type: wood_plate
+   - price: 1 of xp
+     stack:
+      type: redstone_ore
+   - price: 2 of xp
+     stack:
+      type: glowing_redstone_ore
+   - price: 3 of xp
+     stack:
+      type: redstone_torch_on
+   - price: 4 of xp
+     stack:
+      type: stone_button
+   - price: 5 of xp
+     stack:
+      type: snow
+   - price: 6 of xp
+     stack:
+      type: ice
+   - price: 7 of xp
+     stack:
+      type: snow_block
+   - price: 1 of xp
+     stack:
+      type: cactus
+   - price: 2 of xp
+     stack:
+      type: clay
+   - price: 3 of xp
+     stack:
+      type: sugar_cane_block
+   - price: 4 of xp
+     stack:
+      type: jukebox
+   - price: 5 of xp
+     stack:
+      type: fence
+   - price: 6 of xp
+     stack:
+      type: pumpkin
+   - price: 7 of xp
+     stack:
+      type: netherrack
+   - price: 1 of xp
+     stack:
+      type: soul_sand
+   - price: 2 of xp
+     stack:
+      type: glowstone
+   - price: 3 of xp
+     stack:
+      type: jack_o_lantern
+   - price: 4 of xp
+     stack:
+      type: cake_block
+   - price: 5 of xp
+     stack:
+      type: diode_block_on
+   - price: 6 of xp
+     stack:
+      type: stained_glass
+   - price: 7 of xp
+     stack:
+      type: trap_door
+   - price: 1 of xp
+     stack:
+      type: monster_eggs
+   - price: 2 of xp
+     stack:
+      type: smooth_brick
+   - price: 3 of xp
+     stack:
+      type: huge_mushroom_1
+   - price: 4 of xp
+     stack:
+      type: huge_mushroom_2
+   - price: 5 of xp
+     stack:
+      type: iron_fence
+   - price: 6 of xp
+     stack:
+      type: thin_glass
+   - price: 7 of xp
+     stack:
+      type: melon_block
+   - price: 1 of xp
+     stack:
+      type: pumpkin_stem
+   - price: 2 of xp
+     stack:
+      type: melon_stem
+   - price: 3 of xp
+     stack:
+      type: vine
+   - price: 4 of xp
+     stack:
+      type: fence_gate
+   - price: 5 of xp
+     stack:
+      type: brick_stairs
+   - price: 6 of xp
+     stack:
+      type: smooth_stairs
+   - price: 7 of xp
+     stack:
+      type: mycel
+   - price: 1 of xp
+     stack:
+      type: water_lily
+   - price: 2 of xp
+     stack:
+      type: nether_brick
+   - price: 3 of xp
+     stack:
+      type: nether_fence
+   - price: 4 of xp
+     stack:
+      type: nether_brick_stairs
+   - price: 5 of xp
+     stack:
+      type: nether_warts
+   - price: 6 of xp
+     stack:
+      type: enchantment_table
+   - price: 7 of xp
+     stack:
+      type: ender_portal
+   - price: 1 of xp
+     stack:
+      type: ender_portal_frame
+   - price: 2 of xp
+     stack:
+      type: ender_stone
+   - price: 3 of xp
+     stack:
+      type: redstone_lamp_on
+   - price: 4 of xp
+     stack:
+      type: wood_step
+   - price: 5 of xp
+     stack:
+      type: cocoa
+   - price: 6 of xp
+     stack:
+      type: sandstone_stairs
+   - price: 7 of xp
+     stack:
+      type: emerald_ore
+   - price: 1 of xp
+     stack:
+      type: ender_chest
+   - price: 2 of xp
+     stack:
+      type: tripwire_hook
+   - price: 3 of xp
+     stack:
+      type: tripwire
+   - price: 4 of xp
+     stack:
+      type: emerald_block
+   - price: 5 of xp
+     stack:
+      type: spruce_wood_stairs
+   - price: 6 of xp
+     stack:
+      type: birch_wood_stairs
+   - price: 7 of xp
+     stack:
+      type: jungle_wood_stairs
+   - price: 1 of xp
+     stack:
+      type: beacon
+   - price: 2 of xp
+     stack:
+      type: cobble_wall
+   - price: 3 of xp
+     stack:
+      type: wood_button
+   - price: 4 of xp
+     stack:
+      type: anvil
+   - price: 5 of xp
+     stack:
+      type: trapped_chest
+   - price: 6 of xp
+     stack:
+      type: gold_plate
+   - price: 7 of xp
+     stack:
+      type: iron_plate
+   - price: 1 of xp
+     stack:
+      type: redstone_comparator_on
+   - price: 2 of xp
+     stack:
+      type: daylight_detector
+   - price: 3 of xp
+     stack:
+      type: redstone_block
+   - price: 4 of xp
+     stack:
+      type: quartz_ore
+   - price: 5 of xp
+     stack:
+      type: hopper
+   - price: 6 of xp
+     stack:
+      type: quartz_block
+   - price: 7 of xp
+     stack:
+      type: quartz_stairs
+   - price: 1 of xp
+     stack:
+      type: activator_rail
+   - price: 2 of xp
+     stack:
+      type: dropper
+   - price: 3 of xp
+     stack:
+      type: stained_clay
+   - price: 4 of xp
+     stack:
+      type: stained_glass_pane
+   - price: 5 of xp
+     stack:
+      type: leaves_2
+   - price: 6 of xp
+     stack:
+      type: log_2
+   - price: 7 of xp
+     stack:
+      type: acacia_stairs
+   - price: 1 of xp
+     stack:
+      type: dark_oak_stairs
+   - price: 2 of xp
+     stack:
+      type: slime_block
+   - price: 3 of xp
+     stack:
+      type: iron_trapdoor
+   - price: 4 of xp
+     stack:
+      type: prismarine
+   - price: 5 of xp
+     stack:
+      type: sea_lantern
+   - price: 6 of xp
+     stack:
+      type: hay_block
+   - price: 7 of xp
+     stack:
+      type: carpet
+   - price: 1 of xp
+     stack:
+      type: hard_clay
+   - price: 2 of xp
+     stack:
+      type: coal_block
+   - price: 3 of xp
+     stack:
+      type: packed_ice
+   - price: 4 of xp
+     stack:
+      type: double_plant
+   - price: 5 of xp
+     stack:
+      type: standing_banner
+   - price: 6 of xp
+     stack:
+      type: wall_banner
+   - price: 7 of xp
+     stack:
+      type: daylight_detector_inverted
+   - price: 1 of xp
+     stack:
+      type: red_sandstone
+   - price: 2 of xp
+     stack:
+      type: red_sandstone_stairs
+   - price: 3 of xp
+     stack:
+      type: stone_slab2
+   - price: 4 of xp
+     stack:
+      type: spruce_fence_gate
+   - price: 5 of xp
+     stack:
+      type: birch_fence_gate
+   - price: 6 of xp
+     stack:
+      type: jungle_fence_gate
+   - price: 7 of xp
+     stack:
+      type: dark_oak_fence_gate
+   - price: 1 of xp
+     stack:
+      type: acacia_fence_gate
+   - price: 2 of xp
+     stack:
+      type: spruce_fence
+   - price: 3 of xp
+     stack:
+      type: birch_fence
+   - price: 4 of xp
+     stack:
+      type: jungle_fence
+   - price: 5 of xp
+     stack:
+      type: dark_oak_fence
+   - price: 6 of xp
+     stack:
+      type: acacia_fence
+   - price: 7 of xp
+     stack:
+      type: iron_spade
+   - price: 1 of xp
+     stack:
+      type: iron_pickaxe
+   - price: 2 of xp
+     stack:
+      type: iron_axe
+   - price: 3 of xp
+     stack:
+      type: flint_and_steel
+   - price: 4 of xp
+     stack:
+      type: apple
+   - price: 5 of xp
+     stack:
+      type: bow
+   - price: 6 of xp
+     stack:
+      type: arrow
+   - price: 7 of xp
+     stack:
+      type: coal
+   - price: 1 of xp
+     stack:
+      type: diamond
+   - price: 2 of xp
+     stack:
+      type: iron_ingot
+   - price: 3 of xp
+     stack:
+      type: gold_ingot
+   - price: 4 of xp
+     stack:
+      type: iron_sword
+   - price: 5 of xp
+     stack:
+      type: wood_sword
+   - price: 6 of xp
+     stack:
+      type: wood_spade
+   - price: 7 of xp
+     stack:
+      type: wood_pickaxe
+   - price: 1 of xp
+     stack:
+      type: wood_axe
+   - price: 2 of xp
+     stack:
+      type: stone_sword
+   - price: 3 of xp
+     stack:
+      type: stone_spade
+   - price: 4 of xp
+     stack:
+      type: stone_pickaxe
+   - price: 5 of xp
+     stack:
+      type: stone_axe
+   - price: 6 of xp
+     stack:
+      type: diamond_sword
+   - price: 7 of xp
+     stack:
+      type: diamond_spade
+   - price: 1 of xp
+     stack:
+      type: diamond_pickaxe
+   - price: 2 of xp
+     stack:
+      type: diamond_axe
+   - price: 3 of xp
+     stack:
+      type: stick
+   - price: 4 of xp
+     stack:
+      type: bowl
+   - price: 5 of xp
+     stack:
+      type: mushroom_soup
+   - price: 6 of xp
+     stack:
+      type: gold_sword
+   - price: 7 of xp
+     stack:
+      type: gold_spade
+   - price: 1 of xp
+     stack:
+      type: gold_pickaxe
+   - price: 2 of xp
+     stack:
+      type: gold_axe
+   - price: 3 of xp
      stack:
       type: string
-      display-name: "Trap"
-      lore:
-       - "Get informed if an enemy steps on your trap"
-       - "and your enemy won't be able to move properly."
-   - price: 6 of iron
-     properties:
-      - name: "MagnetShoes"
-        probability: 75
+   - price: 4 of xp
+     stack:
+      type: feather
+   - price: 5 of xp
+     stack:
+      type: sulphur
+   - price: 6 of xp
+     stack:
+      type: wood_hoe
+   - price: 7 of xp
+     stack:
+      type: stone_hoe
+   - price: 1 of xp
+     stack:
+      type: iron_hoe
+   - price: 2 of xp
+     stack:
+      type: diamond_hoe
+   - price: 3 of xp
+     stack:
+      type: gold_hoe
+   - price: 4 of xp
+     stack:
+      type: seeds
+   - price: 5 of xp
+     stack:
+      type: wheat
+   - price: 6 of xp
+     stack:
+      type: bread
+   - price: 7 of xp
+     stack:
+      type: leather_helmet
+   - price: 1 of xp
+     stack:
+      type: leather_chestplate
+   - price: 2 of xp
+     stack:
+      type: leather_leggings
+   - price: 3 of xp
+     stack:
+      type: leather_boots
+   - price: 4 of xp
+     stack:
+      type: chainmail_helmet
+   - price: 5 of xp
+     stack:
+      type: chainmail_chestplate
+   - price: 6 of xp
+     stack:
+      type: chainmail_leggings
+   - price: 7 of xp
+     stack:
+      type: chainmail_boots
+   - price: 1 of xp
+     stack:
+      type: iron_helmet
+   - price: 2 of xp
+     stack:
+      type: iron_chestplate
+   - price: 3 of xp
+     stack:
+      type: iron_leggings
+   - price: 4 of xp
      stack:
       type: iron_boots
-      display-name: "Magnet-Shoes"
-      lore:
-       - "Wear those shoes and have a 75%"
-       - "chance of getting no knockback!"
-   - price: 5 of iron
-     properties: "Tracker"
+   - price: 5 of xp
+     stack:
+      type: diamond_helmet
+   - price: 6 of xp
+     stack:
+      type: diamond_chestplate
+   - price: 7 of xp
+     stack:
+      type: diamond_leggings
+   - price: 1 of xp
+     stack:
+      type: diamond_boots
+   - price: 2 of xp
+     stack:
+      type: gold_helmet
+   - price: 3 of xp
+     stack:
+      type: gold_chestplate
+   - price: 4 of xp
+     stack:
+      type: gold_leggings
+   - price: 5 of xp
+     stack:
+      type: gold_boots
+   - price: 6 of xp
+     stack:
+      type: flint
+   - price: 7 of xp
+     stack:
+      type: pork
+   - price: 1 of xp
+     stack:
+      type: grilled_pork
+   - price: 2 of xp
+     stack:
+      type: painting
+   - price: 3 of xp
+     stack:
+      type: golden_apple
+   - price: 4 of xp
+     stack:
+      type: sign
+   - price: 5 of xp
+     stack:
+      type: wood_door
+   - price: 6 of xp
+     stack:
+      type: bucket
+   - price: 7 of xp
+     stack:
+      type: water_bucket
+   - price: 1 of xp
+     stack:
+      type: lava_bucket
+   - price: 2 of xp
+     stack:
+      type: minecart
+   - price: 3 of xp
+     stack:
+      type: saddle
+   - price: 4 of xp
+     stack:
+      type: iron_door
+   - price: 5 of xp
+     stack:
+      type: redstone
+   - price: 6 of xp
+     stack:
+      type: snow_ball
+   - price: 7 of xp
+     stack:
+      type: boat
+   - price: 1 of xp
+     stack:
+      type: leather
+   - price: 2 of xp
+     stack:
+      type: milk_bucket
+   - price: 3 of xp
+     stack:
+      type: clay_brick
+   - price: 4 of xp
+     stack:
+      type: clay_ball
+   - price: 5 of xp
+     stack:
+      type: sugar_cane
+   - price: 6 of xp
+     stack:
+      type: paper
+   - price: 7 of xp
+     stack:
+      type: book
+   - price: 1 of xp
+     stack:
+      type: slime_ball
+   - price: 2 of xp
+     stack:
+      type: storage_minecart
+   - price: 3 of xp
+     stack:
+      type: powered_minecart
+   - price: 4 of xp
+     stack:
+      type: egg
+   - price: 5 of xp
      stack:
       type: compass
-      display-name: "Tracker"
-      lore:
-       - "Wanna know where your closest target is?"
-       - "Let's try this out!"
-   - price: 15 of iron
-     properties:
-      - name: "rescueplatform"
-        delay: 5
+   - price: 6 of xp
+     stack:
+      type: fishing_rod
+   - price: 7 of xp
+     stack:
+      type: watch
+   - price: 1 of xp
+     stack:
+      type: glowstone_dust
+   - price: 2 of xp
+     stack:
+      type: raw_fish
+   - price: 3 of xp
+     stack:
+      type: cooked_fish
+   - price: 4 of xp
+     stack:
+      type: ink_sack
+   - price: 5 of xp
+     stack:
+      type: bone
+   - price: 6 of xp
+     stack:
+      type: sugar
+   - price: 7 of xp
+     stack:
+      type: cake
+   - price: 1 of xp
+     stack:
+      type: bed
+   - price: 2 of xp
+     stack:
+      type: diode
+   - price: 3 of xp
+     stack:
+      type: cookie
+   - price: 4 of xp
+     stack:
+      type: map
+   - price: 5 of xp
+     stack:
+      type: shears
+   - price: 6 of xp
+     stack:
+      type: melon
+   - price: 7 of xp
+     stack:
+      type: pumpkin_seeds
+   - price: 1 of xp
+     stack:
+      type: melon_seeds
+   - price: 2 of xp
+     stack:
+      type: raw_beef
+   - price: 3 of xp
+     stack:
+      type: cooked_beef
+   - price: 4 of xp
+     stack:
+      type: raw_chicken
+   - price: 5 of xp
+     stack:
+      type: cooked_chicken
+   - price: 6 of xp
+     stack:
+      type: rotten_flesh
+   - price: 7 of xp
+     stack:
+      type: ender_pearl
+   - price: 1 of xp
      stack:
       type: blaze_rod
-      display-name: "Rescue Platform"
-      lore:
-       - "Protect yourself from falling into"
-       - "void with a Rescue Platform."
-       - "This is your last hope!"
-   - price: 5 of gold
-     properties:
-      - name: "arrowblocker"
-        delay: 5
+   - price: 2 of xp
      stack:
-      type: ender_eye
-      display-name: "Arrow Blocker"
-      lore:
-       - "Block arrows that are coming"
-       - "for you with black magic."
-       - "I mean, with this item."
-   - price: 64 of bronze
-     properties:
-      - name: "protectionwall"
+      type: ghast_tear
+   - price: 3 of xp
      stack:
-      type: bricks
-      display-name: "Protection Wall"
-      lore:
-       - "Instantly builds a wall that"
-       - "can save your life!"
-   - price: 24 of iron
-     properties:
-      - name: "Golem"
-        speed: 0.25
-        follow-range: 16.0
+      type: gold_nugget
+   - price: 4 of xp
      stack:
-      type: ghast_spawn_egg
-      display-name: "Golem"
-      lore:
-       - "An iron golem that will protect"
-       - "your team from the enemies."
-   - price: 10 of gold
-     properties: "TNTSheep"
+      type: nether_stalk
+   - price: 5 of xp
      stack:
-      type: sheep_spawn_egg
-      display-name: "TNT Sheep"
-      lore:
-       - "Use the TNT-Sheep! It will"
-       - "walk towards your closest enemy"
-       - "and explode within 8 seconds!"
-   - price: 40 of iron
-     properties: "ThrowableFireball"
+      type: potion
+   - price: 6 of xp
      stack:
-       type: fire_charge
-       display-name: "Fireball"
-       lore:
-         - "Is it a bird? Is it a plane?"
-         - "By the time you know"
-         - "you are dead!"
-
-- stack: "diamond_pickaxe;1;Pickaxes;Destroy others blocks? Use these pickaxes."
-  column: right
-  items:
-   - price: 4 of bronze
+      type: glass_bottle
+   - price: 7 of xp
      stack:
-      type: iron_pickaxe
-      enchants:
-        fortune: 1
-   - price: 2 of iron
+      type: spider_eye
+   - price: 1 of xp
      stack:
-      type: iron_pickaxe
-      enchants:
-        fortune: 2
-   - price: 1 of gold
+      type: fermented_spider_eye
+   - price: 2 of xp
      stack:
-      type: iron_pickaxe
-      enchants:
-        fortune: 3
+      type: blaze_powder
+   - price: 3 of xp
+     stack:
+      type: magma_cream
+   - price: 4 of xp
+     stack:
+      type: brewing_stand_item
+   - price: 5 of xp
+     stack:
+      type: cauldron_item
+   - price: 6 of xp
+     stack:
+      type: eye_of_ender
+   - price: 7 of xp
+     stack:
+      type: speckled_melon
+   - price: 1 of xp
+     stack:
+      type: monster_egg
+   - price: 2 of xp
+     stack:
+      type: exp_bottle
+   - price: 3 of xp
+     stack:
+      type: fireball
+   - price: 4 of xp
+     stack:
+      type: book_and_quill
+   - price: 5 of xp
+     stack:
+      type: written_book
+   - price: 6 of xp
+     stack:
+      type: emerald
+   - price: 7 of xp
+     stack:
+      type: item_frame
+   - price: 1 of xp
+     stack:
+      type: flower_pot_item
+   - price: 2 of xp
+     stack:
+      type: carrot_item
+   - price: 3 of xp
+     stack:
+      type: potato_item
+   - price: 4 of xp
+     stack:
+      type: baked_potato
+   - price: 5 of xp
+     stack:
+      type: poisonous_potato
+   - price: 6 of xp
+     stack:
+      type: empty_map
+   - price: 7 of xp
+     stack:
+      type: golden_carrot
+   - price: 1 of xp
+     stack:
+      type: carrot_stick
+   - price: 2 of xp
+     stack:
+      type: nether_star
+   - price: 3 of xp
+     stack:
+      type: pumpkin_pie
+   - price: 4 of xp
+     stack:
+      type: firework
+   - price: 5 of xp
+     stack:
+      type: firework_charge
+   - price: 6 of xp
+     stack:
+      type: enchanted_book
+   - price: 7 of xp
+     stack:
+      type: redstone_comparator
+   - price: 1 of xp
+     stack:
+      type: nether_brick_item
+   - price: 2 of xp
+     stack:
+      type: quartz
+   - price: 3 of xp
+     stack:
+      type: explosive_minecart
+   - price: 4 of xp
+     stack:
+      type: hopper_minecart
+   - price: 5 of xp
+     stack:
+      type: prismarine_shard
+   - price: 6 of xp
+     stack:
+      type: prismarine_crystals
+   - price: 7 of xp
+     stack:
+      type: rabbit
+   - price: 1 of xp
+     stack:
+      type: cooked_rabbit
+   - price: 2 of xp
+     stack:
+      type: rabbit_stew
+   - price: 3 of xp
+     stack:
+      type: rabbit_foot
+   - price: 4 of xp
+     stack:
+      type: rabbit_hide
+   - price: 5 of xp
+     stack:
+      type: armor_stand
+   - price: 6 of xp
+     stack:
+      type: iron_barding
+   - price: 7 of xp
+     stack:
+      type: gold_barding
+   - price: 1 of xp
+     stack:
+      type: diamond_barding
+   - price: 2 of xp
+     stack:
+      type: leash
+   - price: 3 of xp
+     stack:
+      type: name_tag
+   - price: 4 of xp
+     stack:
+      type: command_minecart
+   - price: 5 of xp
+     stack:
+      type: mutton
+   - price: 6 of xp
+     stack:
+      type: cooked_mutton
+   - price: 7 of xp
+     stack:
+      type: banner
+   - price: 1 of xp
+     stack:
+      type: spruce_door_item
+   - price: 2 of xp
+     stack:
+      type: birch_door_item
+   - price: 3 of xp
+     stack:
+      type: jungle_door_item
+   - price: 4 of xp
+     stack:
+      type: acacia_door_item
+   - price: 5 of xp
+     stack:
+      type: dark_oak_door_item
+   - price: 6 of xp
+     stack:
+      type: gold_record
+   - price: 7 of xp
+     stack:
+      type: green_record
+   - price: 1 of xp
+     stack:
+      type: record_3
+   - price: 2 of xp
+     stack:
+      type: record_4
+   - price: 3 of xp
+     stack:
+      type: record_5
+   - price: 4 of xp
+     stack:
+      type: record_6
+   - price: 5 of xp
+     stack:
+      type: record_7
+   - price: 6 of xp
+     stack:
+      type: record_8
+   - price: 7 of xp
+     stack:
+      type: record_9
+   - price: 1 of xp
+     stack:
+      type: record_10
+   - price: 2 of xp
+     stack:
+      type: record_11
+   - price: 3 of xp
+     stack:
+      type: record_12

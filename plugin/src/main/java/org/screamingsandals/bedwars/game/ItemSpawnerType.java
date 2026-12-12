@@ -35,9 +35,15 @@ public class ItemSpawnerType implements org.screamingsandals.bedwars.api.game.It
     private ChatColor color;
     private int interval;
     private int damage;
+    private boolean xpCurrency;
 
     public ItemSpawnerType(String configKey, String name, String translatableKey, double spread, Material material,
                            ChatColor color, int interval, int damage) {
+        this(configKey, name, translatableKey, spread, material, color, interval, damage, false);
+    }
+
+    public ItemSpawnerType(String configKey, String name, String translatableKey, double spread, Material material,
+                           ChatColor color, int interval, int damage, boolean xpCurrency) {
         this.configKey = configKey;
         this.name = name;
         this.translatableKey = translatableKey;
@@ -46,6 +52,12 @@ public class ItemSpawnerType implements org.screamingsandals.bedwars.api.game.It
         this.color = color;
         this.interval = interval;
         this.damage = damage;
+        this.xpCurrency = xpCurrency;
+    }
+
+    @Override
+    public boolean isXpCurrency() {
+        return xpCurrency;
     }
 
     public String getConfigKey() {
