@@ -79,15 +79,22 @@ public final class ExpBedWarsSetup {
             return;
         }
         try {
+            boolean genArena = plugin.getConfig().getBoolean("exp-bedwars.generate-arena-map", true);
+            boolean genLobby = plugin.getConfig().getBoolean("exp-bedwars.generate-lobby", true);
             World arena = ensureWorld(ARENA_WORLD);
-            if (!isBuilt(arena)) {
+            if (genArena && !isBuilt(arena)) {
                 buildArena(arena);
                 plugin.getLogger().info("[ExpBedWars] arena map generated: " + ARENA_WORLD);
+            } else {
+                plugin.getLogger().info("[ExpBedWars] using existing arena world: " + ARENA_WORLD);
             }
             World lobby = ensureWorld(LOBBY_WORLD);
-            if (!isBuilt(lobby)) {
+            if (genLobby && !isBuilt(lobby)) {
                 buildLobby(lobby);
                 plugin.getLogger().info("[ExpBedWars] lobby generated: " + LOBBY_WORLD);
+            } else {
+                spawnLobbyNpcs(lobby, lobbyNpcLocation(plugin, lobby));
+                plugin.getLogger().info("[ExpBedWars] using existing lobby world: " + LOBBY_WORLD);
             }
             writeArenaFile(plugin);
         } catch (Throwable t) {
@@ -126,8 +133,11 @@ public final class ExpBedWarsSetup {
         return w;
     }
 
+    /** 世界是否已有地图（真实 Hypixel 地图或之前生成的地图），避免误覆盖 */
     private static boolean isBuilt(World w) {
-        return w.getBlockAt(0, BASE_Y, 0).getType() != Material.AIR;
+        return w.getBlockAt(0, BASE_Y, 0).getType() != Material.AIR
+                || w.getBlockAt(0, BASE_Y + 22, 0).getType() != Material.AIR
+                || w.getBlockAt(48, BASE_Y + 23, 0).getType() != Material.AIR;
     }
 
     // ------------------------------------------------------------------ arena map
@@ -214,11 +224,28 @@ public final class ExpBedWarsSetup {
             }
         }
         w.setSpawnLocation(0, BASE_Y + 1, 10);
-        spawnLobbyNpcs(w);
+        spawnLobbyNpcs(w, new org.bukkit.Location(w, 0.5, BASE_Y + 1, -4.5));
+    }
+
+    /** 主厅 NPC 位置：优先 config 的 exp-bedwars.lobby-npc，否则用世界出生点前方 */
+    public static org.bukkit.Location lobbyNpcLocation(Main plugin, World w) {
+        String raw = plugin.getConfig().getString("exp-bedwars.lobby-npc", "");
+        if (raw != null && raw.contains(";")) {
+            String[] p = raw.split(";");
+            try {
+                return new org.bukkit.Location(w,
+                        Double.parseDouble(p[0].trim()),
+                        Double.parseDouble(p[1].trim()),
+                        Double.parseDouble(p[2].trim()));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        org.bukkit.Location spawn = w.getSpawnLocation();
+        return new org.bukkit.Location(w, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() - 3.5);
     }
 
     /** 主厅 NPC（选择游戏） */
-    public static List<Villager> spawnLobbyNpcs(World w) {
+    public static List<Villager> spawnLobbyNpcs(World w, org.bukkit.Location at) {
         List<Villager> npcs = new ArrayList<>();
         for (org.bukkit.entity.Entity e : w.getEntities()) {
             if (e instanceof Villager && e.getCustomName() != null
@@ -226,7 +253,7 @@ public final class ExpBedWarsSetup {
                 e.remove();
             }
         }
-        Villager v = (Villager) w.spawnEntity(new org.bukkit.Location(w, 0.5, BASE_Y + 1, -4.5), EntityType.VILLAGER);
+        Villager v = (Villager) w.spawnEntity(at, EntityType.VILLAGER);
         v.setCustomName(ExpLobbyListener.NPC_MARKER + " &a&l右键加入游戏");
         v.setCustomNameVisible(true);
         v.setRemoveWhenFarAway(false);

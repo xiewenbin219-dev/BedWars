@@ -238,6 +238,9 @@ public class Configurator {
         checkOrSetConfig(modify, "vault.enable", true);
         /* Experience BedWars：首次启动自动生成 Hypixel 风格 4 队地图、主厅与竞技场配置 */
         checkOrSetConfig(modify, "exp-bedwars.auto-setup", true);
+        checkOrSetConfig(modify, "exp-bedwars.generate-arena-map", true);
+        checkOrSetConfig(modify, "exp-bedwars.generate-lobby", true);
+        checkOrSetConfig(modify, "exp-bedwars.lobby-npc", "");
         checkOrSetConfig(modify, "vault.reward.kill", 5);
         checkOrSetConfig(modify, "vault.reward.win", 20);
         checkOrSetConfig(modify, "vault.reward.final-kill", config.getInt("vault.reward.kill", 5));
