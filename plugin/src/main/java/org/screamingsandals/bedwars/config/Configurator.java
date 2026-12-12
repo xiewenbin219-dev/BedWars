@@ -241,6 +241,7 @@ public class Configurator {
         checkOrSetConfig(modify, "exp-bedwars.generate-arena-map", true);
         checkOrSetConfig(modify, "exp-bedwars.generate-lobby", true);
         checkOrSetConfig(modify, "exp-bedwars.lobby-npc", "");
+        checkOrSetConfig(modify, "exp-bedwars.allow-solo-start", true);
         checkOrSetConfig(modify, "vault.reward.kill", 5);
         checkOrSetConfig(modify, "vault.reward.win", 20);
         checkOrSetConfig(modify, "vault.reward.final-kill", config.getInt("vault.reward.kill", 5));

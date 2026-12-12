@@ -1952,7 +1952,10 @@ public class Game implements org.screamingsandals.bedwars.api.game.Game {
                 }
             } else if (
                     players.size() >= getMinPlayers()
-                            && (teamsInGame.size() > 1 || (getOriginalOrInheritedJoinRandomTeamAfterLobby() && countRespawnable() < players.size()))
+                            && (teamsInGame.size() > 1
+                                    || (getOriginalOrInheritedJoinRandomTeamAfterLobby() && countRespawnable() < players.size())
+                                    /* Experience BedWars: 允许单人/单队开局，便于练习与本地测试 */
+                                    || Main.getConfigurator().config.getBoolean("exp-bedwars.allow-solo-start", true))
             ) {
                 if (countdown == 0) {
                     nextCountdown = gameTime;
