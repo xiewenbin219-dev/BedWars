@@ -29,17 +29,23 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.screamingsandals.bedwars.Main;
+import org.screamingsandals.simpleinventories.utils.MaterialSearchEngine;
 
 /**
  * Experience BedWars：资源就是经验。
  * <p>
- * 生成器仍然按普通资源掉落物品（默认 EXP_BOTTLE），玩家走近拾取时，
+ * 生成器仍然按普通资源掉落物品（默认经验瓶），玩家走近拾取时，
  * 拾取被取消，改为直接把物品数量转换为玩家的 XP 等级，于是「捡资源 = 涨经验等级」，
  * 商店则直接用等级支付（见 {@code ShopInventory#handleBuy}）。
  * <p>
  * 该监听只对游戏内玩家生效，大厅里捡经验瓶不受影响。
  */
 public class XpCurrencyListener implements Listener {
+
+    /** 1.8 = EXP_BOTTLE，1.13+ = EXPERIENCE_BOTTLE；经 MaterialSearchEngine 兼容旧名 */
+    private final Material xpMaterial = MaterialSearchEngine
+            .find(Main.isLegacy() ? "EXP_BOTTLE" : "EXPERIENCE_BOTTLE")
+            .getMaterial();
 
     @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -50,7 +56,7 @@ public class XpCurrencyListener implements Listener {
             return;
         }
         ItemStack stack = item.getItemStack();
-        if (stack == null || stack.getType() != Material.EXP_BOTTLE) {
+        if (stack == null || stack.getType() != xpMaterial || xpMaterial == Material.AIR) {
             return;
         }
         if (!Main.isPlayerInGame(player) || player.getGameMode() == GameMode.SPECTATOR) {
