@@ -231,8 +231,20 @@ public final class ExpBedWarsSetup {
         v.setCustomNameVisible(true);
         v.setRemoveWhenFarAway(false);
         v.setCanPickupItems(false);
+        // 职业在不同版本枚举名不同（1.8 PRIEST / 1.14+ CLERIC），用反射设置，失败则保持默认
         try {
-            v.setProfession(Villager.Profession.PRIEST);
+            Class<?> professionClass = Class.forName("org.bukkit.entity.Villager$Profession");
+            Object profession = null;
+            for (Object constant : professionClass.getEnumConstants()) {
+                String n = ((Enum<?>) constant).name();
+                if (n.equals("PRIEST") || n.equals("CLERIC")) {
+                    profession = constant;
+                    break;
+                }
+            }
+            if (profession != null) {
+                v.setProfession((Villager.Profession) profession);
+            }
         } catch (Throwable ignored) {
         }
         npcs.add(v);
@@ -338,7 +350,7 @@ public final class ExpBedWarsSetup {
     // ------------------------------------------------------------------ blocks
 
     private static Material q(String name) {
-        return MiscUtils.getMaterialFromString(name, "STONE");
+        return MiscUtils.getMaterialFromString(name, "STONE").getMaterial();
     }
 
     private static Material teamColorBlock(int index) {
@@ -391,7 +403,7 @@ public final class ExpBedWarsSetup {
             m.invoke(w.getBlockAt(x, y, z), 26, footData, false);
             m.invoke(w.getBlockAt(x, y, z + 1), 26, headData, false);
         } catch (Throwable t) {
-            Material bed = MiscUtils.getMaterialFromString("BED_BLOCK", "BED");
+            Material bed = MiscUtils.getMaterialFromString("BED_BLOCK", "BED").getMaterial();
             w.getBlockAt(x, y, z).setType(bed, false);
             w.getBlockAt(x, y, z + 1).setType(bed, false);
         }
